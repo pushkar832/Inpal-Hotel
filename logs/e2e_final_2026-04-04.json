@@ -1,0 +1,489 @@
+{
+  "rooms_count": 50,
+  "chosen_room": {
+    "category": "Standard",
+    "floor": 1,
+    "id": 1,
+    "rate_per_night": 50.0,
+    "room_number": "101",
+    "status": "Vacant"
+  },
+  "create_guest": {
+    "data": {
+      "id": 1
+    },
+    "message": "Guest registered",
+    "status": "ok"
+  },
+  "create_reservation": {
+    "data": {
+      "id": 1
+    },
+    "message": "Reservation created",
+    "status": "ok"
+  },
+  "checkin": {
+    "message": "Guest checked in successfully",
+    "status": "ok"
+  },
+  "room_service": {
+    "data": {
+      "id": 1
+    },
+    "message": "Room service order logged",
+    "status": "ok"
+  },
+  "checkout": {
+    "data": {
+      "fb_charges": 0,
+      "invoice_id": 1,
+      "room_charges": 50.0
+    },
+    "message": "Checkout complete, invoice generated",
+    "status": "ok"
+  },
+  "housekeeping": {
+    "data": {
+      "id": 1
+    },
+    "message": "Task created",
+    "status": "ok"
+  },
+  "maintenance": {
+    "data": {
+      "id": 1
+    },
+    "message": "Maintenance request raised",
+    "status": "ok"
+  },
+  "rooms_after": {
+    "data": [
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 1,
+        "rate_per_night": 50.0,
+        "room_number": "101",
+        "status": "Maintenance"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 2,
+        "rate_per_night": 50.0,
+        "room_number": "102",
+        "status": "Vacant"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 3,
+        "rate_per_night": 50.0,
+        "room_number": "103",
+        "status": "Vacant"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 4,
+        "rate_per_night": 50.0,
+        "room_number": "104",
+        "status": "Vacant"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 5,
+        "rate_per_night": 50.0,
+        "room_number": "105",
+        "status": "Vacant"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 6,
+        "rate_per_night": 50.0,
+        "room_number": "106",
+        "status": "Vacant"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 7,
+        "rate_per_night": 50.0,
+        "room_number": "107",
+        "status": "Vacant"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 8,
+        "rate_per_night": 50.0,
+        "room_number": "108",
+        "status": "Vacant"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 9,
+        "rate_per_night": 50.0,
+        "room_number": "109",
+        "status": "Vacant"
+      },
+      {
+        "category": "Standard",
+        "floor": 1,
+        "id": 10,
+        "rate_per_night": 50.0,
+        "room_number": "110",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 11,
+        "rate_per_night": 80.0,
+        "room_number": "201",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 12,
+        "rate_per_night": 80.0,
+        "room_number": "202",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 13,
+        "rate_per_night": 80.0,
+        "room_number": "203",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 14,
+        "rate_per_night": 80.0,
+        "room_number": "204",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 15,
+        "rate_per_night": 80.0,
+        "room_number": "205",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 16,
+        "rate_per_night": 80.0,
+        "room_number": "206",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 17,
+        "rate_per_night": 80.0,
+        "room_number": "207",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 18,
+        "rate_per_night": 80.0,
+        "room_number": "208",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 19,
+        "rate_per_night": 80.0,
+        "room_number": "209",
+        "status": "Vacant"
+      },
+      {
+        "category": "Deluxe",
+        "floor": 2,
+        "id": 20,
+        "rate_per_night": 80.0,
+        "room_number": "210",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 21,
+        "rate_per_night": 120.0,
+        "room_number": "301",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 22,
+        "rate_per_night": 120.0,
+        "room_number": "302",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 23,
+        "rate_per_night": 120.0,
+        "room_number": "303",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 24,
+        "rate_per_night": 120.0,
+        "room_number": "304",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 25,
+        "rate_per_night": 120.0,
+        "room_number": "305",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 26,
+        "rate_per_night": 120.0,
+        "room_number": "306",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 27,
+        "rate_per_night": 120.0,
+        "room_number": "307",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 28,
+        "rate_per_night": 120.0,
+        "room_number": "308",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 29,
+        "rate_per_night": 120.0,
+        "room_number": "309",
+        "status": "Vacant"
+      },
+      {
+        "category": "Superior",
+        "floor": 3,
+        "id": 30,
+        "rate_per_night": 120.0,
+        "room_number": "310",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 31,
+        "rate_per_night": 220.0,
+        "room_number": "401",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 32,
+        "rate_per_night": 220.0,
+        "room_number": "402",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 33,
+        "rate_per_night": 220.0,
+        "room_number": "403",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 34,
+        "rate_per_night": 220.0,
+        "room_number": "404",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 35,
+        "rate_per_night": 220.0,
+        "room_number": "405",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 36,
+        "rate_per_night": 220.0,
+        "room_number": "406",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 37,
+        "rate_per_night": 220.0,
+        "room_number": "407",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 38,
+        "rate_per_night": 220.0,
+        "room_number": "408",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 39,
+        "rate_per_night": 220.0,
+        "room_number": "409",
+        "status": "Vacant"
+      },
+      {
+        "category": "Junior Suite",
+        "floor": 4,
+        "id": 40,
+        "rate_per_night": 220.0,
+        "room_number": "410",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 41,
+        "rate_per_night": 450.0,
+        "room_number": "501",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 42,
+        "rate_per_night": 450.0,
+        "room_number": "502",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 43,
+        "rate_per_night": 450.0,
+        "room_number": "503",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 44,
+        "rate_per_night": 450.0,
+        "room_number": "504",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 45,
+        "rate_per_night": 450.0,
+        "room_number": "505",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 46,
+        "rate_per_night": 450.0,
+        "room_number": "506",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 47,
+        "rate_per_night": 450.0,
+        "room_number": "507",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 48,
+        "rate_per_night": 450.0,
+        "room_number": "508",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 49,
+        "rate_per_night": 450.0,
+        "room_number": "509",
+        "status": "Vacant"
+      },
+      {
+        "category": "Presidential",
+        "floor": 5,
+        "id": 50,
+        "rate_per_night": 450.0,
+        "room_number": "510",
+        "status": "Vacant"
+      }
+    ],
+    "message": "success",
+    "status": "ok"
+  },
+  "reservations_after": {
+    "data": [
+      {
+        "actual_check_in": "2026-04-04T18:45:39",
+        "actual_check_out": "2026-04-04T18:45:39",
+        "adults": 1,
+        "category": "Standard",
+        "check_in_date": "2026-04-04",
+        "check_out_date": "2026-04-05",
+        "children": 0,
+        "guest_id": 1,
+        "guest_name": "E2E Test Guest",
+        "id": 1,
+        "payment_status": "Paid",
+        "phone": "0000000000",
+        "room_id": 1,
+        "room_number": "101",
+        "special_requests": null,
+        "status": "Checked Out"
+      }
+    ],
+    "message": "success",
+    "status": "ok"
+  }
+}

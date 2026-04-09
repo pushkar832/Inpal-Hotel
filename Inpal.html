@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inpal Hotel – Management System</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #111111;
+    --blue: #1a4fa0;
+    --blue-light: #2d6fcf;
+    --blue-pale: #e8f0fb;
+    --red: #c0160c;
+    --red-light: #fdecea;
+    --white: #ffffff;
+    --grey-100: #f5f5f5;
+    --grey-200: #e8e8e8;
+    --grey-400: #999999;
+    --grey-600: #555555;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.12);
+    --radius: 0px;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: transparent;
+    border-bottom: 2px solid rgba(26,79,160,0.12);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 60px;
+    box-shadow: var(--shadow);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--blue); letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links button {
+    background: none; border: none;
+    font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
+    color: var(--black); cursor: pointer;
+    padding: 6px 12px; border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links button:hover, .nav-links button.active {
+    background: var(--blue-pale); color: var(--blue);
+  }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== HOME PAGE ===== */
+  #page-home {
+    min-height: 100vh;
+    padding-top: 60px;
+  }
+  .hero {
+    position: relative; height: calc(100vh - 60px);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: var(--black);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80') center/cover no-repeat;
+    opacity: 0.45;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; color: var(--white);
+    padding: 40px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--red); color: var(--white);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 0; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 700; line-height: 1.1;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+  }
+  .hero-title span { color: #7aadff; }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300; letter-spacing: 2px;
+    text-transform: uppercase; opacity: 0.9; margin-bottom: 48px;
+  }
+
+  /* Dashboard Menu Cards */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px; max-width: 760px; margin: 0 auto;
+  }
+  .dash-card {
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    cursor: pointer; text-align: center;
+    transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    color: var(--white);
+  }
+  .dash-card:hover {
+    background: rgba(255,255,255,0.22);
+    border-color: rgba(255,255,255,0.7);
+    transform: translateY(-3px);
+  }
+  .dash-card .icon { font-size: 2rem; margin-bottom: 8px; }
+  .dash-card .label {
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ===== INNER PAGES ===== */
+  .inner-page {
+    padding: 80px 40px 60px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .page-header {
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 16px; margin-bottom: 36px;
+  }
+  .page-header h1 {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 700; color: var(--blue);
+  }
+  .page-header p { color: var(--grey-600); font-size: 0.95rem; margin-top: 4px; }
+
+  /* ===== KPI PAGE ===== */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
+    margin-bottom: 40px;
+  }
+  .kpi-card {
+    background: var(--white); border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius); padding: 24px 20px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--blue);
+    transition: box-shadow 0.2s;
+  }
+  .kpi-card:hover { box-shadow: var(--shadow-md); }
+  .kpi-card.red { border-left-color: var(--red); }
+  .kpi-card.green { border-left-color: #1a7a3c; }
+  .kpi-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--grey-400); margin-bottom: 8px; }
+  .kpi-value { font-size: 2.2rem; font-weight: 700; color: var(--black); line-height: 1; }
+  .kpi-change { font-size: 0.82rem; margin-top: 6px; }
+  .kpi-change.up { color: #1a7a3c; }
+  .kpi-change.down { color: var(--red); }
+  .kpi-change.neutral { color: var(--grey-400); }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem; color: var(--black);
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--grey-200);
+  }
+
+  .progress-bar-wrap { margin-bottom: 16px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 5px; color: var(--black); font-weight: 600; }
+  .progress-bar { height: 8px; background: var(--grey-200); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; background: var(--blue); }
+  .progress-fill.red { background: var(--red); }
+  .progress-fill.green { background: #1a7a3c; }
+
+  /* ===== ROOM STATUS ===== */
+  .room-legend { display: flex; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 3px; }
+
+  .room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+  }
+  .room-cell {
+    border-radius: var(--radius); padding: 14px 8px;
+    text-align: center; font-weight: 700; font-size: 0.9rem;
+    cursor: default;
+    border: 1.5px solid transparent;
+    transition: transform 0.15s;
+  }
+  .room-cell:hover { transform: scale(1.04); }
+  .room-cell .room-num { font-size: 1.05rem; }
+  .room-cell .room-type { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.5px; margin-top: 3px; opacity: 0.85; }
+
+  .room-occupied { background: var(--blue-pale); color: var(--blue); border-color: var(--blue); }
+  .room-vacant { background: #e9f7ef; color: #1a7a3c; border-color: #1a7a3c; }
+  .room-maintenance { background: var(--red-light); color: var(--red); border-color: var(--red); }
+  .room-reserved { background: #fff8e1; color: #b36800; border-color: #e6a817; }
+
+  /* ===== TABLE ===== */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1.5px solid var(--grey-200); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  thead { background: var(--blue); color: var(--white); }
+  thead th { padding: 13px 16px; text-align: left; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; }
+  tbody tr { border-bottom: 1px solid var(--grey-200); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--grey-100); }
+  tbody td { padding: 12px 16px; color: var(--black); }
+
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 12px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.3px;
+  }
+  .badge { border-radius: 0; }
+  .badge-blue { background: var(--blue-pale); color: var(--blue); }
+  .badge-green { background: #e9f7ef; color: #1a7a3c; }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-amber { background: #fff8e1; color: #b36800; }
+  .badge-grey { background: var(--grey-200); color: var(--grey-600); }
+
+  /* ===== HOUSEKEEPING ===== */
+  .task-list { display: flex; flex-direction: column; gap: 12px; }
+  .task-item {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--white); border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius); padding: 16px 20px;
+    box-shadow: var(--shadow);
+  }
+  .task-item.urgent { border-left: 4px solid var(--red); }
+  .task-item.pending { border-left: 4px solid var(--blue); }
+  .task-item.done { border-left: 4px solid #1a7a3c; opacity: 0.7; }
+  .task-icon { font-size: 1.5rem; width: 40px; text-align: center; }
+  .task-info { flex: 1; }
+  .task-info .task-title { font-weight: 700; font-size: 0.95rem; color: var(--black); }
+  .task-info .task-meta { font-size: 0.82rem; color: var(--grey-600); margin-top: 2px; }
+  .task-assignee { font-size: 0.82rem; font-weight: 600; color: var(--blue); text-align: right; }
+
+  /* ===== REVENUE ===== */
+  .revenue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .revenue-card {
+    background: var(--white); border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+  }
+  .revenue-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue); margin-bottom: 20px; }
+  .revenue-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--grey-200);
+    font-size: 0.9rem;
+  }
+  .revenue-row:last-child { border-bottom: none; }
+  .rev-source { font-weight: 600; color: var(--black); }
+  .rev-amount { font-weight: 700; color: var(--blue); }
+  .rev-bar { width: 100px; height: 7px; background: var(--grey-200); border-radius: 4px; margin: 0 12px; overflow: hidden; }
+  .rev-fill { height: 100%; border-radius: 4px; background: var(--blue); }
+
+  .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--blue);
+    font-size: 1.1rem; font-weight: 700; color: var(--black);
+  }
+  .total-row span:last-child { color: var(--blue); }
+
+  /* ===== QUICK ACTIONS ===== */
+  .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .qa-card {
+    background: var(--white); border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius); padding: 24px 20px;
+    box-shadow: var(--shadow); cursor: pointer; text-align: center;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .qa-card:hover {
+    box-shadow: var(--shadow-md); border-color: var(--blue);
+    transform: translateY(-2px);
+  }
+  .qa-card.red-action:hover { border-color: var(--red); }
+  .qa-card .qa-icon { font-size: 2.4rem; margin-bottom: 12px; }
+  .qa-card .qa-title { font-size: 1rem; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+  .qa-card .qa-desc { font-size: 0.82rem; color: var(--grey-600); }
+  .qa-btn {
+    display: inline-block; margin-top: 14px;
+    padding: 7px 20px; border-radius: 6px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; border: none; cursor: pointer;
+    background: var(--blue); color: var(--white);
+    transition: background 0.15s;
+  }
+  .qa-btn:hover { background: var(--blue-light); }
+  .qa-btn.red { background: var(--red); }
+  .qa-btn.red:hover { background: #a8110a; }
+
+  /* Text-only action buttons used above reservations table */
+  .text-actions { display:flex; gap:12px; align-items:center; }
+  .text-action {
+    background: none; border: none; color: var(--blue); font-weight: 700;
+    cursor: pointer; padding: 6px 8px; border-radius: 4px; font-size: 0.95rem;
+  }
+  .text-action:hover { text-decoration: underline; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--black); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 20px 40px;
+    font-size: 0.8rem; letter-spacing: 0.5px;
+  }
+  footer span { color: var(--blue); font-weight: 600; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+    .revenue-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 16px; }
+    .nav-links button { font-size: 0.75rem; padding: 5px 8px; }
+    .inner-page { padding: 80px 20px 40px; }
+    .hero-title { font-size: 2.4rem; }
+  }
+  @media (max-width: 480px) {
+    .dashboard-grid { grid-template-columns: 1fr 1fr; }
+    .nav-logo { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">INPAL <span>HOTEL</span></div>
+  <div class="nav-links">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('kpi')">KPI</button>
+    <button onclick="showPage('rooms')">Rooms</button>
+    <button onclick="showPage('reservations')">Reservations</button>
+    <button onclick="showPage('housekeeping')">Housekeeping</button>
+    <button onclick="showPage('revenue')">Revenue</button>
+    <button onclick="showPage('actions')">Quick Actions</button>
+  </div>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Hotel Management System</div>
+      <h1 class="hero-title">INPAL <span>HOTEL</span></h1>
+      <p class="hero-sub">Excellence in Hospitality Management</p>
+
+      <div class="dashboard-grid">
+        <div class="dash-card" onclick="showPage('kpi')">
+          <div class="icon">📊</div>
+          <div class="label">KPI Status</div>
+        </div>
+        <div class="dash-card" onclick="showPage('rooms')">
+          <div class="icon">🛏️</div>
+          <div class="label">Room Status</div>
+        </div>
+        <div class="dash-card" onclick="showPage('reservations')">
+          <div class="icon">📋</div>
+          <div class="label">Reservations</div>
+        </div>
+        <div class="dash-card" onclick="showPage('housekeeping')">
+          <div class="icon">🧹</div>
+          <div class="label">Housekeeping</div>
+        </div>
+        <div class="dash-card" onclick="showPage('revenue')">
+          <div class="icon">💰</div>
+          <div class="label">Revenue</div>
+        </div>
+        <div class="dash-card" onclick="showPage('actions')">
+          <div class="icon">⚡</div>
+          <div class="label">Quick Actions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2025 <span>Inpal Hotel</span> — All Rights Reserved</footer>
+</div>
+
+<!-- ========== KPI PAGE ========== -->
+<div id="page-kpi" class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <h1>KPI Status</h1>
+      <p>Key Performance Indicators — <span class="now-month"></span></p>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid-container">
+      <!-- Populated dynamically from /api/kpi -->
+    </div>
+
+    <h2 class="section-title">Performance Overview</h2>
+    <div id="kpi-progress-container">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+  <footer>© 2025 <span>Inpal Hotel</span> — All Rights Reserved</footer>
+</div>
+
+<!-- ========== ROOM STATUS PAGE ========== -->
+<div id="page-rooms" class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <h1>Room Status Grid</h1>
+      <p>Real-time overview of all 50 rooms across 5 floors</p>
+    </div>
+
+    <div class="room-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#1a4fa0;border:1.5px solid #1a4fa0"></div>Occupied</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1a7a3c;border:1.5px solid #1a7a3c"></div>Vacant / Available</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#c0160c;border:1.5px solid #c0160c"></div>Maintenance</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#e6a817;border:1.5px solid #e6a817"></div>Reserved</div>
+    </div>
+
+    <!-- Dynamic room grid (populated from API) -->
+    <div id="room-grid-container"></div>
+  </div>
+  <footer>© 2025 <span>Inpal Hotel</span> — All Rights Reserved</footer>
+</div>
+
+<!-- ========== RESERVATIONS PAGE ========== -->
+<div id="page-reservations" class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <h1>Reservations Table</h1>
+      <p>Current and upcoming guest reservations — <span class="now-month"></span></p>
+    </div>
+
+    <!-- Text-only actions above the reservations table -->
+    <div class="text-actions" style="margin-bottom:12px;">
+      <button class="text-action" id="btn-new-checkin">New Check In</button>
+      <button class="text-action" id="btn-new-reservation">New Reservation</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Guest Name</th>
+            <th>Room</th>
+            <th>Type</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Nights</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reservations-tbody">
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+    <div id="reservations-count" style="margin-top:12px; font-weight:700">Showing 0 reservations</div>
+
+    <div style="margin-top:32px; display:flex; gap:16px; flex-wrap:wrap;">
+      <div class="kpi-card" id="kpi-total-reservations" style="flex:1; min-width:160px;">
+        <div class="kpi-label">Total Reservations</div>
+        <div class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card green" id="kpi-checked-in" style="flex:1; min-width:160px;">
+        <div class="kpi-label">Checked In</div>
+        <div class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card" id="kpi-reserved" style="flex:1; min-width:160px;">
+        <div class="kpi-label">Reserved</div>
+        <div class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card" id="kpi-pending" style="flex:1; min-width:160px;">
+        <div class="kpi-label">Pending</div>
+        <div class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card" id="kpi-total-revenue" style="flex:1; min-width:160px;">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" style="font-size:1.4rem">₹0</div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2025 <span>Inpal Hotel</span> — All Rights Reserved</footer>
+</div>
+
+<!-- ========== HOUSEKEEPING PAGE ========== -->
+<div id="page-housekeeping" class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <h1>Housekeeping Tasks</h1>
+      <p>Daily task assignments and status — <span class="now-date"></span></p>
+    </div>
+    <div id="housekeeping-container">
+      <!-- Populated dynamically from /api/housekeeping -->
+    </div>
+  </div>
+  <footer>© 2025 <span>Inpal Hotel</span> — All Rights Reserved</footer>
+</div>
+
+<!-- ========== REVENUE PAGE ========== -->
+<div id="page-revenue" class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <h1>Revenue Breakdown</h1>
+      <p>Financial overview — <span class="now-month"></span></p>
+    </div>
+
+    <div class="kpi-grid" id="revenue-kpi-container" style="margin-bottom:36px">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="revenue-grid" id="revenue-grid-container">
+      <!-- Populated dynamically from /api/revenue + /api/expenses + /api/kpi -->
+    </div>
+  </div>
+  <footer>© 2025 <span>Inpal Hotel</span> — All Rights Reserved</footer>
+</div>
+
+<!-- ========== QUICK ACTIONS PAGE ========== -->
+<div id="page-actions" class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <h1>Quick Action Panels</h1>
+      <p>Frequently used management operations</p>
+    </div>
+
+    <h2 class="section-title">Front Desk Operations</h2>
+    <div class="qa-grid" style="margin-bottom:36px">
+      <div class="qa-card">
+        <div class="qa-icon">🚪</div>
+        <div class="qa-title">Process Check-Out</div>
+        <div class="qa-desc">Generate bill and complete guest checkout</div>
+        <button class="qa-btn">Check Out</button>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">🔑</div>
+        <div class="qa-title">Room Transfer</div>
+        <div class="qa-desc">Move an existing guest to a different room</div>
+        <button class="qa-btn">Transfer Room</button>
+      </div>
+      
+    </div>
+
+    <h2 class="section-title">Housekeeping & Maintenance</h2>
+    <div class="qa-grid" style="margin-bottom:36px">
+      <div class="qa-card">
+        <div class="qa-icon">🧹</div>
+        <div class="qa-title">Assign Cleaning Task</div>
+        <div class="qa-desc">Dispatch a room to Nilandri, Shubham, or Abhishekh</div>
+        <button class="qa-btn">Assign Task</button>
+      </div>
+      <div class="qa-card red-action">
+        <div class="qa-icon">🔧</div>
+        <div class="qa-title">Raise Maintenance Request</div>
+        <div class="qa-desc">Log a repair or fault issue for a room or facility</div>
+        <button class="qa-btn red">Raise Request</button>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">🛏️</div>
+        <div class="qa-title">Mark Room Ready</div>
+        <div class="qa-desc">Update room status to available after cleaning</div>
+        <button class="qa-btn">Mark Ready</button>
+      </div>
+      <div class="qa-card red-action">
+        <div class="qa-icon">🚧</div>
+        <div class="qa-title">Block Room</div>
+        <div class="qa-desc">Temporarily remove a room from availability</div>
+        <button class="qa-btn red">Block Room</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">Finance & Reports</h2>
+    <div class="qa-grid" style="margin-bottom:36px">
+      <div class="qa-card">
+        <div class="qa-icon">🧾</div>
+        <div class="qa-title">Generate Invoice</div>
+        <div class="qa-desc">Create a printable invoice for any reservation</div>
+        <button class="qa-btn">Generate</button>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">📊</div>
+        <div class="qa-title">Daily Revenue Report</div>
+        <div class="qa-desc">Export today's revenue summary as PDF or Excel</div>
+        <button class="qa-btn">Export Report</button>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">💳</div>
+        <div class="qa-title">Process Refund</div>
+        <div class="qa-desc">Handle a cancellation or guest refund request</div>
+        <button class="qa-btn">Process</button>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">📈</div>
+        <div class="qa-title">Monthly Summary</div>
+        <div class="qa-desc">View or download the full monthly KPI report</div>
+        <button class="qa-btn">View Summary</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">Guest Services</h2>
+    <div class="qa-grid">
+      <div class="qa-card">
+        <div class="qa-icon">🍽️</div>
+        <div class="qa-title">Room Service Order</div>
+        <div class="qa-desc">Log a room service request from a guest</div>
+        <button class="qa-btn">Log Order</button>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">⭐</div>
+        <div class="qa-title">Guest Feedback</div>
+        <div class="qa-desc">Record or review guest satisfaction feedback</div>
+        <button class="qa-btn">View Feedback</button>
+      </div>
+      <div class="qa-card red-action">
+        <div class="qa-icon">🚨</div>
+        <div class="qa-title">Raise Complaint</div>
+        <div class="qa-desc">Escalate a guest complaint for immediate action</div>
+        <button class="qa-btn red">Raise Complaint</button>
+      </div>
+      <div class="qa-card">
+        <div class="qa-icon">🚗</div>
+        <div class="qa-title">Arrange Transport</div>
+        <div class="qa-desc">Book a cab or airport transfer for a guest</div>
+        <button class="qa-btn">Book Transport</button>
+      </div>
+    </div>
+  </div>
+  <footer>© 2025 <span>Inpal Hotel</span> — All Rights Reserved</footer>
+</div>
+
+<script>
+  const pages = ['home','kpi','rooms','reservations','housekeeping','revenue','actions'];
+  const apiBase = '/api';
+  const fmt = v => '₹' + Number(v||0).toLocaleString('en-IN');
+
+  function showPage(name) {
+    pages.forEach(p => {
+      document.getElementById('page-' + p).classList.remove('active');
+    });
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
+    // mark active nav button
+    document.querySelectorAll('.nav-links button').forEach(btn => {
+      if (btn.textContent.trim().toLowerCase() === name) btn.classList.add('active');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (name === 'rooms') { fetchRooms(); }
+    if (name === 'reservations') { fetchReservations(); fetchRooms(); }
+    if (name === 'kpi') { fetchKPI(); }
+    if (name === 'housekeeping') { fetchHousekeeping(); }
+    if (name === 'revenue') { fetchRevenue(); }
+  }
+
+  // --- Reservations: fetch and render ---
+  async function fetchReservations() {
+    try {
+      const res = await fetch(apiBase + '/reservations');
+      const data = await res.json();
+      if (data.status !== 'ok') throw new Error(data.message || 'Failed');
+      renderReservations(data.data || []);
+    } catch (e) {
+      console.error(e);
+      alert('Error loading reservations: ' + e.message);
+    }
+  }
+
+  function renderReservations(rows) {
+    const tbody = document.getElementById('reservations-tbody');
+    tbody.innerHTML = '';
+    // update counts and table
+    const total = rows.length;
+    const checkedIn = rows.filter(r => (r.status || '').toLowerCase().includes('checked in')).length;
+    const reserved = rows.filter(r => (r.status || '').toLowerCase().includes('confirmed') || (r.status || '').toLowerCase().includes('reserved')).length;
+    const pending = rows.filter(r => (r.status || '').toLowerCase().includes('pending')).length;
+    const revenue = rows.reduce((sum, r) => {
+      try {
+        if (r.check_in_date && r.check_out_date && r.rate_per_night) {
+          const ci = new Date(r.check_in_date);
+          const co = new Date(r.check_out_date);
+          const nights = Math.max(Math.round((co - ci) / (1000*60*60*24)), 1);
+          return sum + nights * (Number(r.rate_per_night) || 0);
+        }
+      } catch (e) {}
+      return sum;
+    }, 0);
+
+    // update KPI cards and count text
+    const elTotal = document.querySelector('#kpi-total-reservations .kpi-value'); if (elTotal) elTotal.textContent = total;
+    const elChecked = document.querySelector('#kpi-checked-in .kpi-value'); if (elChecked) elChecked.textContent = checkedIn;
+    const elReserved = document.querySelector('#kpi-reserved .kpi-value'); if (elReserved) elReserved.textContent = reserved;
+    const elPending = document.querySelector('#kpi-pending .kpi-value'); if (elPending) elPending.textContent = pending;
+    const elRevenue = document.querySelector('#kpi-total-revenue .kpi-value'); if (elRevenue) elRevenue.textContent = '₹' + revenue.toLocaleString();
+    const countText = document.getElementById('reservations-count');
+    if (countText) countText.textContent = `Showing ${total} reservation${total===1?'':'s'}`;
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center">No reservations</td></tr>';
+      return;
+    }
+    rows.forEach(r => {
+      const ci = r.check_in_date || '';
+      const co = r.check_out_date || '';
+      const nights = ci && co ? Math.max((new Date(co) - new Date(ci)) / (1000*60*60*24), 1) : '';
+      const amount = r.rate_per_night ? (nights ? (nights * r.rate_per_night) : r.rate_per_night) : '';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${r.id}</td>
+        <td><strong>${r.guest_name || ''}</strong></td>
+        <td>${r.room_number || ''}</td>
+        <td>${r.category || ''}</td>
+        <td>${ci}</td>
+        <td>${co}</td>
+        <td>${nights}</td>
+        <td>${amount ? '₹' + amount : ''}</td>
+        <td><span class="badge ${badgeClass(r.status)}">${r.status}</span></td>
+        <td>
+          <button onclick="checkIn(${r.id})">Check In</button>
+          <button onclick="checkOut(${r.id})">Check Out</button>
+          <button onclick="cancelReservation(${r.id})">Cancel</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // keep rooms updated after reservations change
+  async function refreshAfterReservationActions() {
+    await fetchReservations();
+    await fetchRooms();
+    await fetchKPI();
+    await fetchRevenue();
+  }
+
+  function badgeClass(status) {
+    if (!status) return 'badge-grey';
+    const s = status.toLowerCase();
+    if (s.includes('checked in') || s.includes('occupied')) return 'badge-green';
+    if (s.includes('confirmed') || s.includes('reserved')) return 'badge-blue';
+    if (s.includes('pending')) return 'badge-amber';
+    if (s.includes('cancel') || s.includes('cancelled')) return 'badge-red';
+    return 'badge-grey';
+  }
+
+    // --- Rooms: fetch and render dynamic room grid ---
+    async function fetchRooms() {
+      try {
+        const res = await fetch(apiBase + '/rooms');
+        const data = await res.json();
+        if (data.status !== 'ok') throw new Error(data.message || 'Failed to load rooms');
+        renderRooms(data.data || []);
+      } catch (e) {
+        console.error('fetchRooms error', e);
+      }
+    }
+
+    function renderRooms(rooms) {
+      const container = document.getElementById('room-grid-container');
+      if (!container) return;
+      // group by floor (first digit of room number)
+      const floors = {};
+      rooms.forEach(r => {
+        const rn = String(r.room_number || '');
+        const floor = rn.length >= 3 ? rn.charAt(0) : '0';
+        if (!floors[floor]) floors[floor] = [];
+        floors[floor].push(r);
+      });
+
+      const keys = Object.keys(floors).sort((a,b)=>Number(a)-Number(b));
+      container.innerHTML = '';
+      keys.forEach(f => {
+        const roomsForFloor = floors[f].sort((a,b)=> String(a.room_number).localeCompare(b.room_number));
+        const h = document.createElement('h2');
+        h.className = 'section-title';
+        h.style.marginBottom = '12px';
+        h.textContent = `Floor ${f} — Rooms`;
+        container.appendChild(h);
+
+        const grid = document.createElement('div');
+        grid.className = 'room-grid';
+        grid.style.marginBottom = '24px';
+
+        roomsForFloor.forEach(r => {
+          const cell = document.createElement('div');
+          let cls = 'room-cell ';
+          const s = (r.status || '').toLowerCase();
+          if (s.includes('occupied') || s.includes('checked in')) cls += 'room-occupied';
+          else if (s.includes('vacant')) cls += 'room-vacant';
+          else if (s.includes('maintenance')) cls += 'room-maintenance';
+          else if (s.includes('reserved') || s.includes('confirmed')) cls += 'room-reserved';
+          else cls += 'room-vacant';
+          cell.className = cls;
+          cell.innerHTML = `<div class="room-num">${r.room_number}</div><div class="room-type">${r.category||''}</div>`;
+          grid.appendChild(cell);
+        });
+        container.appendChild(grid);
+      });
+    }
+
+  // --- Quick Actions (create/checkin/checkout/cancel) ---
+  async function postJson(url, body) {
+    const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    return res.json();
+  }
+
+  // --- KPI, housekeeping, revenue fetchers ---
+  async function fetchKPI() {
+    try {
+      const resp = await fetch(apiBase + '/kpi');
+      const data = await resp.json();
+      if (data.status !== 'ok') throw new Error(data.message || 'Failed to load KPI');
+      const k = data.data || {};
+      const rm = k.rooms || {}, fin = k.finance || {}, ops = k.operations || {};
+
+      // === Build KPI cards ===
+      const cards = [
+        {label:'Occupancy Rate', value: rm.occupancy_rate+'%', cls:''},
+        {label:'RevPAR', value: fmt(fin.revpar_month), cls:''},
+        {label:'ADR (Avg Daily Rate)', value: fmt(fin.adr_month), cls:''},
+        {label:'Gross Revenue (Month)', value: fmt(fin.gross_revenue_month), cls:'green'},
+        {label:'Net Profit (Month)', value: fmt(fin.net_profit_month), cls: fin.net_profit_month>=0?'green':'red'},
+        {label:'Guest Satisfaction', value: (ops.avg_guest_rating||'N/A') + '/5', cls:'green'},
+        {label:'Active Reservations', value: ops.active_reservations||0, cls:''},
+        {label:'Pending Tasks', value: ops.pending_tasks||0, cls: (ops.pending_tasks>0?'red':'')},
+        {label:'Open Complaints', value: ops.open_complaints||0, cls: (ops.open_complaints>0?'red':'')},
+        {label:'Rooms Occupied', value: rm.occupied+' / '+rm.total, cls:''},
+      ];
+      const grid = document.getElementById('kpi-grid-container');
+      if(grid) grid.innerHTML = cards.map(c => `
+        <div class="kpi-card ${c.cls}">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-value" style="font-size:1.8rem">${c.value}</div>
+        </div>`).join('');
+
+      // === Build progress bars ===
+      const bars = [
+        {label:'Occupancy Rate', pct: rm.occupancy_rate||0, cls:''},
+        {label:'Profit Margin', pct: Math.max(fin.profit_margin_month||0,0), cls:'green'},
+        {label:'Avg Yearly Occupancy', pct: rm.avg_occupancy_year||0, cls:''},
+        {label:'Guest Rating', pct: Math.round(((ops.avg_guest_rating||0)/5)*100), cls:'green'},
+      ];
+      const pCont = document.getElementById('kpi-progress-container');
+      if(pCont) pCont.innerHTML = bars.map(b => `
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>${b.label}</span><span>${b.pct}%</span></div>
+          <div class="progress-bar"><div class="progress-fill ${b.cls}" style="width:${Math.min(b.pct,100)}%"></div></div>
+        </div>`).join('');
+
+      // Also update reservation-page KPI cards
+      const totalEl = document.querySelector('#kpi-total-reservations .kpi-value');
+      if (totalEl) totalEl.textContent = ops.active_reservations || 0;
+    } catch (e) { console.error('fetchKPI', e); }
+  }
+
+  async function fetchHousekeeping() {
+    try {
+      const resp = await fetch(apiBase + '/housekeeping');
+      const data = await resp.json();
+      if (data.status !== 'ok') throw new Error(data.message);
+      const tasks = data.data || [];
+      const container = document.getElementById('housekeeping-container');
+      if (!container) return;
+
+      const urgent = tasks.filter(t => t.priority === 'Urgent' && t.status !== 'Done');
+      const inProg = tasks.filter(t => t.status === 'In Progress');
+      const pending = tasks.filter(t => t.status === 'Pending' && t.priority !== 'Urgent');
+      const done = tasks.filter(t => t.status === 'Done');
+
+      const icons = {'Cleaning':'🧹','Deep Clean':'🚨','Inspection':'🔍','Repair':'🔧','Restocking':'🌿'};
+      const taskIcon = t => icons[t.task_type] || '🛏️';
+
+      function renderGroup(title, emoji, items, cssClass, badgeClass, badgeText) {
+        if (!items.length) return `<h2 class="section-title">${emoji} ${title}</h2><p style="color:var(--grey-400);margin-bottom:28px">No tasks</p>`;
+        return `<h2 class="section-title">${emoji} ${title}</h2>
+        <div class="task-list" style="margin-bottom:28px">${items.map(t => `
+          <div class="task-item ${cssClass}">
+            <div class="task-icon">${taskIcon(t)}</div>
+            <div class="task-info">
+              <div class="task-title">${t.room_number ? 'Room '+t.room_number+' — ' : ''}${t.task_type||'Task'}</div>
+              <div class="task-meta">${t.description||''} ${t.area?'('+t.area+')':''}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="task-assignee">${t.assignee_name||'Unassigned'}</div>
+              <span class="badge ${badgeClass}">${badgeText||t.status}</span>
+              ${t.status!=='Done'?`<br><button class="qa-btn" style="margin-top:6px;padding:4px 10px;font-size:0.7rem" onclick="updateTaskStatus(${t.id},'${t.status==='Pending'?'In Progress':'Done'}')">${t.status==='Pending'?'Start':'Complete'}</button>`:''}
+            </div>
+          </div>`).join('')}</div>`;
+      }
+
+      container.innerHTML =
+        renderGroup('Urgent Tasks','🔴', urgent, 'urgent', 'badge-red', 'Urgent') +
+        renderGroup('In Progress','🔵', inProg, 'pending', 'badge-blue', 'In Progress') +
+        renderGroup('Pending','🟡', pending, 'pending', 'badge-amber', 'Pending') +
+        renderGroup('Completed','✅', done, 'done', 'badge-green', 'Done');
+    } catch (e) { console.error('fetchHousekeeping', e); }
+  }
+
+  async function updateTaskStatus(taskId, newStatus) {
+    try {
+      const resp = await fetch(`${apiBase}/housekeeping/${taskId}/status`, {
+        method:'PATCH', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({status: newStatus})
+      });
+      const data = await resp.json();
+      if (data.status !== 'ok') throw new Error(data.message);
+      fetchHousekeeping();
+      fetchRooms();
+    } catch(e) { alert('Error: '+e.message); }
+  }
+
+  async function fetchRevenue() {
+    try {
+      const [revResp, expResp, kpiResp] = await Promise.all([
+        fetch(apiBase + '/revenue'), fetch(apiBase + '/expenses'), fetch(apiBase + '/kpi')
+      ]);
+      const revData = await revResp.json(), expData = await expResp.json(), kpiData = await kpiResp.json();
+      const revSources = (revData.data||{}).by_source || [];
+      const expCats = (expData.data||{}).by_category || [];
+      const fin = (kpiData.data||{}).finance || {};
+
+      const grossRev = fin.gross_revenue_month || 0;
+      const totalExp = fin.total_expense_month || 0;
+      const gst = fin.gst_month || 0;
+      const netProfit = fin.net_profit_month || 0;
+      const profitMargin = fin.profit_margin_month || 0;
+      const roomRev = fin.room_revenue_month || 0;
+
+      // KPI cards
+      const kpiCont = document.getElementById('revenue-kpi-container');
+      if(kpiCont) kpiCont.innerHTML = [
+        {label:'Total Revenue', value:fmt(grossRev), cls:'green'},
+        {label:'Room Revenue', value:fmt(roomRev), cls:''},
+        {label:'Total Expenses', value:fmt(totalExp), cls:'red'},
+        {label:'Net Profit', value:fmt(netProfit), cls: netProfit>=0?'green':'red'},
+      ].map(c => `<div class="kpi-card ${c.cls}"><div class="kpi-label">${c.label}</div><div class="kpi-value" style="font-size:1.7rem">${c.value}</div></div>`).join('');
+
+      // Revenue by source
+      const maxRev = Math.max(...revSources.map(r=>r.total),1);
+      const revRows = revSources.map(r => `<div class="revenue-row"><span class="rev-source">${r.source}</span><div class="rev-bar"><div class="rev-fill" style="width:${(r.total/maxRev*100).toFixed(0)}%"></div></div><span class="rev-amount">${fmt(r.total)}</span></div>`).join('');
+
+      // Expense breakdown
+      const maxExp = Math.max(...expCats.map(e=>e.total),1);
+      const expRows = expCats.map(e => `<div class="revenue-row"><span class="rev-source" style="color:var(--red)">${e.category}</span><div class="rev-bar"><div class="rev-fill" style="width:${(e.total/maxExp*100).toFixed(0)}%;background:var(--red)"></div></div><span class="rev-amount" style="color:var(--red)">${fmt(e.total)}</span></div>`).join('');
+
+      const gridCont = document.getElementById('revenue-grid-container');
+      if(gridCont) gridCont.innerHTML = `
+        <div class="revenue-card"><h3>Revenue by Source</h3>${revRows||'<p style="color:var(--grey-400)">No revenue entries</p>'}
+          <div class="total-row"><span>Total Revenue</span><span>${fmt(grossRev)}</span></div></div>
+        <div class="revenue-card"><h3>Expense Breakdown</h3>${expRows||'<p style="color:var(--grey-400)">No expense entries</p>'}
+          <div class="total-row" style="border-top-color:var(--red)"><span>Total Expenses</span><span style="color:var(--red)">${fmt(totalExp)}</span></div></div>
+        <div class="revenue-card"><h3>Net Profit Summary</h3>
+          <div class="revenue-row"><span class="rev-source">Gross Revenue</span><span class="rev-amount">${fmt(grossRev)}</span></div>
+          <div class="revenue-row"><span class="rev-source" style="color:var(--red)">Total Expenses</span><span style="color:var(--red);font-weight:700">− ${fmt(totalExp)}</span></div>
+          <div class="revenue-row"><span class="rev-source">Tax (18% GST)</span><span style="color:var(--grey-600);font-weight:700">− ${fmt(gst)}</span></div>
+          <div class="total-row"><span>Net Profit</span><span style="color:${netProfit>=0?'#1a7a3c':'var(--red)'}">${fmt(netProfit)}</span></div>
+          <div style="margin-top:16px;background:var(--blue-pale);border-radius:8px;padding:14px;text-align:center">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Profit Margin</div>
+            <div style="font-size:2rem;font-weight:700;color:${profitMargin>=0?'#1a7a3c':'var(--red)'}">${profitMargin}%</div>
+          </div>
+        </div>`;
+    } catch (e) { console.error('fetchRevenue', e); }
+  }
+  async function createGuest(name, email, phone) {
+    const res = await fetch(apiBase + '/guests', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({name, email, phone})
+    });
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error(data.message || 'Failed to create guest');
+    return data.data.id;
+  }
+
+  async function findRoomIdByNumber(roomNumber) {
+    const res = await fetch(apiBase + '/rooms');
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error('Failed to load rooms');
+    const row = (data.data || []).find(r => String(r.room_number) === String(roomNumber));
+    return row ? row.id : null;
+  }
+
+  async function addReservationPrompt() {
+    try {
+      const guestName = prompt('Guest name:');
+      if (!guestName) return;
+      const email = prompt('Guest email (optional):');
+      const phone = prompt('Guest phone (optional):');
+      const roomNum = prompt('Room number (e.g. 101):');
+      if (!roomNum) return alert('Room number required');
+      const ci = prompt('Check-in date (YYYY-MM-DD):', new Date().toISOString().slice(0,10));
+      const co = prompt('Check-out date (YYYY-MM-DD):', new Date(Date.now()+24*60*60*1000).toISOString().slice(0,10));
+
+      const guestId = await createGuest(guestName, email, phone);
+      const roomId = await findRoomIdByNumber(roomNum);
+      if (!roomId) return alert('Room number not found: ' + roomNum);
+
+      const res = await fetch(apiBase + '/reservations', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({guest_id: guestId, room_id: roomId, check_in_date: ci, check_out_date: co})
+      });
+      const data = await res.json();
+      if (data.status !== 'ok') throw new Error(data.message || 'Failed to create reservation');
+      alert('Reservation created: ID ' + data.data.id);
+      await refreshAfterReservationActions();
+      showPage('reservations');
+    } catch (e) {
+      console.error(e);
+      alert('Error: ' + e.message);
+    }
+  }
+
+  async function checkIn(id) {
+    if (!confirm('Check in reservation ID ' + id + '?')) return;
+    try {
+      const res = await fetch(`${apiBase}/reservations/${id}/checkin`, {method:'PATCH'});
+      const data = await res.json();
+      if (data.status !== 'ok') throw new Error(data.message || 'Failed to check in');
+      alert(data.message || 'Checked in');
+      await refreshAfterReservationActions();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function checkOut(id) {
+    if (!confirm('Check out reservation ID ' + id + '?')) return;
+    try {
+      const res = await fetch(`${apiBase}/reservations/${id}/checkout`, {method:'PATCH'});
+      const data = await res.json();
+      if (data.status !== 'ok') throw new Error(data.message || 'Failed to check out');
+      alert(data.message || 'Checked out');
+      await refreshAfterReservationActions();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function cancelReservation(id) {
+    if (!confirm('Cancel reservation ID ' + id + '?')) return;
+    try {
+      const res = await fetch(`${apiBase}/reservations/${id}/cancel`, {method:'PATCH'});
+      const data = await res.json();
+      if (data.status !== 'ok') throw new Error(data.message || 'Failed to cancel');
+      alert(data.message || 'Cancelled');
+      await refreshAfterReservationActions();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  // Additional quick-action helpers
+  async function assignCleaningTask() {
+    try {
+      const roomNum = prompt('Room number for task:'); if (!roomNum) return;
+      const taskType = prompt('Task type (e.g. Deep Clean):','Cleaning'); if (!taskType) return;
+      const roomId = await findRoomIdByNumber(roomNum);
+      const resp = await postJson(apiBase + '/housekeeping', {room_id: roomId, task_type: taskType});
+      if (resp.status !== 'ok') throw new Error(resp.message || 'Failed');
+      alert('Task created: ' + resp.data.id);
+      // Refresh views so Rooms/Reservations reflect any related changes
+      await refreshAfterReservationActions();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function raiseMaintenanceRequest() {
+    try {
+      const roomNum = prompt('Room number (optional):');
+      const issue = prompt('Issue description:'); if (!issue) return;
+      const roomId = roomNum ? await findRoomIdByNumber(roomNum) : null;
+      const resp = await postJson(apiBase + '/maintenance', {room_id: roomId, issue});
+      if (resp.status !== 'ok') throw new Error(resp.message || 'Failed');
+      alert('Maintenance request raised: ' + resp.data.id);
+      // Room status may change to Maintenance on the backend — refresh UI
+      await refreshAfterReservationActions();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function markRoomReady() {
+    try {
+      const roomNum = prompt('Room number to mark ready:'); if (!roomNum) return;
+      const roomId = await findRoomIdByNumber(roomNum); if (!roomId) return alert('Room not found');
+      const resp = await fetch(`${apiBase}/rooms/${roomId}/status`, {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({status:'Vacant'})});
+      const data = await resp.json(); if (data.status !== 'ok') throw new Error(data.message);
+      alert('Room marked Vacant');
+      fetchRooms();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function blockRoom() {
+    try {
+      const roomNum = prompt('Room number to block:'); if (!roomNum) return;
+      const roomId = await findRoomIdByNumber(roomNum); if (!roomId) return alert('Room not found');
+      const resp = await fetch(`${apiBase}/rooms/${roomId}/status`, {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({status:'Maintenance'})});
+      const data = await resp.json(); if (data.status !== 'ok') throw new Error(data.message);
+      alert('Room blocked (Maintenance)');
+      fetchRooms();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function generateInvoice() {
+    try {
+      const resId = prompt('Reservation ID to checkout and generate invoice:'); if (!resId) return;
+      const resp = await fetch(`${apiBase}/reservations/${resId}/checkout`, {method:'PATCH'});
+      const data = await resp.json(); if (data.status !== 'ok') throw new Error(data.message);
+      alert('Invoice generated: ' + (data.data && data.data.invoice_id)); await refreshAfterReservationActions();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function exportDailyRevenue() {
+    try {
+      const resp = await fetch(apiBase + '/revenue');
+      const data = await resp.json(); if (data.status !== 'ok') throw new Error(data.message);
+      const win = window.open(); win.document.write('<pre>' + JSON.stringify(data.data || data, null, 2) + '</pre>');
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function processRefund() {
+    try {
+      const amount = prompt('Amount to refund (numeric):'); if (!amount) return;
+      const note = prompt('Reason (optional):');
+      const resp = await postJson(apiBase + '/expenses', {category: 'Refund', amount: Number(amount), notes: note});
+      if (resp.status !== 'ok') throw new Error(resp.message);
+      alert('Refund recorded as expense id ' + resp.data.id);
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function showMonthlySummary() {
+    try {
+      const resp = await fetch(apiBase + '/kpi');
+      const data = await resp.json(); if (data.status !== 'ok') throw new Error(data.message);
+      alert('KPI Summary:\n' + JSON.stringify(data.data, null, 2).slice(0,2000));
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function logRoomService() {
+    try {
+      const resId = prompt('Reservation ID:'); if (!resId) return;
+      const item = prompt('Item name:'); if (!item) return;
+      const amount = prompt('Amount:'); if (!amount) return;
+      const resp = await postJson(apiBase + '/room-service', {reservation_id: Number(resId), item, amount: Number(amount)});
+      if (resp.status !== 'ok') throw new Error(resp.message);
+      alert('Order logged id ' + resp.data.id);
+      // Room-service affects reservation invoices — refresh both views
+      await refreshAfterReservationActions();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function submitFeedback() {
+    try {
+      const reservation_id = prompt('Reservation ID (optional):');
+      const guest_id = prompt('Guest ID (optional):');
+      const rating = prompt('Rating (1-5):'); if (!rating) return;
+      const comments = prompt('Comments:');
+      const resp = await postJson(apiBase + '/feedback', {reservation_id: reservation_id||null, guest_id: guest_id||null, rating: Number(rating), comments});
+      if (resp.status !== 'ok') throw new Error(resp.message);
+      alert('Feedback recorded id ' + resp.data.id);
+      await fetchReservations();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function raiseComplaint() {
+    try {
+      const guest_id = prompt('Guest ID (optional):');
+      const reservation_id = prompt('Reservation ID (optional):');
+      const description = prompt('Description:'); if (!description) return;
+      const resp = await postJson(apiBase + '/complaints', {guest_id: guest_id||null, reservation_id: reservation_id||null, description});
+      if (resp.status !== 'ok') throw new Error(resp.message);
+      alert('Complaint created id ' + resp.data.id);
+      await fetchReservations();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function bookTransport() {
+    try {
+      const guest_id = prompt('Guest ID:'); if (!guest_id) return;
+      const reservation_id = prompt('Reservation ID (optional):');
+      const transport_type = prompt('Transport type (Cab):','Cab');
+      const destination = prompt('Destination:');
+      const pickup_time = prompt('Pickup time (YYYY-MM-DD HH:MM):');
+      const resp = await postJson(apiBase + '/transport', {guest_id: Number(guest_id), reservation_id: reservation_id||null, transport_type, destination, pickup_time});
+      if (resp.status !== 'ok') throw new Error(resp.message);
+      alert('Transport booked id ' + resp.data.id);
+      await fetchReservations();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  // Wire Quick Action buttons
+  function wireQuickActions() {
+    document.querySelectorAll('.qa-grid .qa-card').forEach(card => {
+      const btn = card.querySelector('.qa-btn');
+      if (!btn) return;
+      const title = (card.querySelector('.qa-title') || {}).textContent || '';
+      if (title.includes('Check-In')) btn.addEventListener('click', () => addReservationPrompt());
+      if (title.includes('Check-Out')) btn.addEventListener('click', async () => { const id = prompt('Reservation ID to check out:'); if (id) checkOut(id); });
+      if (title.includes('Add Reservation') || title.includes('New Reservation')) btn.addEventListener('click', () => addReservationPrompt());
+      if (title.includes('Transfer')) btn.addEventListener('click', async () => {
+        const resId = prompt('Reservation ID to transfer:'); if (!resId) return;
+        const newRoom = prompt('New room number:'); if (!newRoom) return;
+        try {
+          const roomId = await findRoomIdByNumber(newRoom);
+          if (!roomId) return alert('Room not found');
+          const resp = await fetch(`${apiBase}/reservations/${resId}/transfer`, {method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify({new_room_id: roomId})});
+          const data = await resp.json(); if (data.status !== 'ok') throw new Error(data.message);
+          alert(data.message || 'Transferred'); await refreshAfterReservationActions();
+        } catch (e) { alert('Error: ' + e.message); }
+      });
+
+      if (title.includes('Assign Cleaning Task')) btn.addEventListener('click', () => assignCleaningTask());
+      if (title.includes('Raise Maintenance')) btn.addEventListener('click', () => raiseMaintenanceRequest());
+      if (title.includes('Mark Room Ready')) btn.addEventListener('click', () => markRoomReady());
+      if (title.includes('Block Room')) btn.addEventListener('click', () => blockRoom());
+
+      if (title.includes('Generate Invoice')) btn.addEventListener('click', () => generateInvoice());
+      if (title.includes('Daily Revenue Report')) btn.addEventListener('click', () => exportDailyRevenue());
+      if (title.includes('Process Refund')) btn.addEventListener('click', () => processRefund());
+      if (title.includes('Monthly Summary')) btn.addEventListener('click', () => showMonthlySummary());
+
+      if (title.includes('Room Service')) btn.addEventListener('click', () => logRoomService());
+      if (title.includes('Guest Feedback')) btn.addEventListener('click', () => submitFeedback());
+      if (title.includes('Raise Complaint')) btn.addEventListener('click', () => raiseComplaint());
+      if (title.includes('Arrange Transport')) btn.addEventListener('click', () => bookTransport());
+    });
+  }
+
+  // initialize
+  document.addEventListener('DOMContentLoaded', () => {
+    wireQuickActions();
+    fetchReservations();
+    fetchRooms();
+    setCurrentDates();
+    // Wire the new text-only buttons above reservations
+    const btnCheckIn = document.getElementById('btn-new-checkin');
+    const btnRes = document.getElementById('btn-new-reservation');
+    if (btnCheckIn) btnCheckIn.addEventListener('click', () => addReservationPrompt());
+    if (btnRes) btnRes.addEventListener('click', () => addReservationPrompt());
+  });
+
+  // Set current date/month/time in placeholders
+  function setCurrentDates() {
+    const now = new Date();
+    const monthStr = now.toLocaleString(undefined, {month:'long', year:'numeric'});
+    const dateStr = now.toLocaleDateString();
+    const datetimeStr = now.toLocaleString();
+    document.querySelectorAll('.now-month').forEach(el => el.textContent = monthStr);
+    document.querySelectorAll('.now-date').forEach(el => el.textContent = dateStr);
+    document.querySelectorAll('.now-datetime').forEach(el => el.textContent = datetimeStr);
+  }
+</script>
+</body>
+</html>
