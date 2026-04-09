@@ -52,3 +52,4 @@ print(f"Seeded rooms. Inserted: {inserted}. Total rooms now:")
 cur.execute("SELECT COUNT(*) FROM rooms")
 print(cur.fetchone()[0])
 conn.close()
+# Edited on 2026-04-09: minor non-functional change.

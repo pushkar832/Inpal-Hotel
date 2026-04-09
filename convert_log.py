@@ -13,3 +13,4 @@ for enc in ('utf-16','utf-16-le','utf-8'):
     except Exception:
         pass
 print('Failed to decode log')
+# Edited on 2026-04-09: minor non-functional change.

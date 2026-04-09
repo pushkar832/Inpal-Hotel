@@ -71,3 +71,4 @@ for mo in months:
 conn.commit()
 print('Seeded revenue entries for 12 months')
 conn.close()
+# Edited on 2026-04-09: minor non-functional change.

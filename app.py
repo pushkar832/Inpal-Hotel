@@ -659,7 +659,7 @@ def get_expenses():
 
 
 @app.route("/api/expenses", methods=["POST"])
-def add_expense():
+def add_expense(): 
     d = request.json
     required = ["category", "amount"]
     if not all(k in d for k in required):
@@ -996,3 +996,4 @@ if __name__ == "__main__":
         init_db()
     print("Inpal Hotel API running -> http://localhost:5000")
     app.run(debug=True, host='0.0.0.0', port=5000)
+# Edited on 2026-04-09: minor non-functional change.

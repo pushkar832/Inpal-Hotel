@@ -142,3 +142,4 @@ cur.execute('SELECT COUNT(*) FROM room_service_orders')
 print('Total room service orders in DB:', cur.fetchone()[0])
 
 conn.close()
+# Edited on 2026-04-09: minor non-functional change.

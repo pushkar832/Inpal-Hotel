@@ -93,3 +93,4 @@ if __name__ == '__main__':
     out['reservations_after'] = req('GET','/reservations')
 
     print(json.dumps(out, indent=2))
+# Edited on 2026-04-09: minor non-functional change.
